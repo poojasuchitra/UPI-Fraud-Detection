@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bulk Upload — UPIShield</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand"><span style="font-size:1.8rem">🛡️</span><div><span class="brand-name">UPI<span class="brand-highlight">Shield</span></span><span class="brand-tagline">Fraud Detection System</span></div></div>
+    <div style="display:flex;gap:8px;">
+      <a href="/" class="nav-badge">🔍 Single Check</a>
+      <a href="/bulk" class="nav-badge" style="background:rgba(212,160,23,.15);color:var(--gold);">📂 Bulk Upload</a>
+    </div>
+  </div>
+</nav>
+<section class="form-section">
+  <div class="form-container" style="max-width:720px">
+    <div class="form-header"><h2>📂 Bulk Transaction Analysis</h2><p>Upload a CSV file to analyse multiple transactions and download results</p></div>
+    <div style="padding:28px">
+
+      <div style="background:#EBF1FD;border:1px solid #BFDBFE;border-radius:12px;padding:18px 20px;margin-bottom:16px;">
+        <div style="font-weight:700;color:#1E40AF;margin-bottom:10px;">💡 How it works:</div>
+        <div style="color:#1E40AF;font-size:.85rem;margin-bottom:6px;">📋 Input details such as transaction date, type, state, amount, payment gateway and merchant category</div>
+        <div style="color:#1E40AF;font-size:.85rem;margin-bottom:6px;">📂 Upload CSV files containing multiple transactions</div>
+        <div style="color:#1E40AF;font-size:.85rem;margin-bottom:6px;">🤖 The system predicts whether each transaction is Fraud (1) or Safe (0)</div>
+        <div style="color:#1E40AF;font-size:.85rem;margin-bottom:6px;">📊 See results with risk scores for every transaction</div>
+        <div style="color:#1E40AF;font-size:.85rem;">⬇️ Results can be downloaded as a CSV file for further analysis</div>
+      </div>
+
+      <div style="background:var(--green-light);border:1px solid #BBE5D6;border-radius:12px;padding:18px 20px;margin-bottom:16px;">
+        <div style="font-weight:700;color:var(--teal);margin-bottom:10px;">🚀 Key Highlights:</div>
+        <div style="color:var(--teal);font-size:.85rem;margin-bottom:5px;">✅ Detects fraudulent UPI transactions</div>
+        <div style="color:var(--teal);font-size:.85rem;margin-bottom:5px;">✅ User-friendly interface</div>
+        <div style="color:var(--teal);font-size:.85rem;margin-bottom:5px;">✅ Supports single &amp; bulk transaction checks</div>
+        <div style="color:var(--teal);font-size:.85rem;margin-bottom:5px;">✅ Downloadable results in CSV format</div>
+        <div style="color:var(--teal);font-size:.85rem;">✅ Model trained using two datasets — fraudulent and non-fraudulent transactions</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:16px;">
+        <div><div style="font-weight:600;font-size:.88rem;">📄 Download CSV Template</div><div style="color:var(--text2);font-size:.78rem;">Get the correct column format with sample data</div></div>
+        <a href="/download-template" class="submit-btn" style="width:auto;padding:8px 16px;text-decoration:none;font-size:.82rem;">⬇️ Template</a>
+      </div>
+
+      <form action="/bulk-predict" method="post" enctype="multipart/form-data">
+        <div style="border:2px dashed var(--line);border-radius:12px;padding:36px;text-align:center;margin-bottom:14px;cursor:pointer;" onclick="document.getElementById('csv').click()">
+          <div style="font-size:2.4rem;margin-bottom:8px;">📂</div>
+          <div style="font-weight:600;margin-bottom:4px;">Click to upload your CSV file</div>
+          <div style="color:var(--text2);font-size:.82rem;">Supports .csv files with transaction data</div>
+          <input type="file" id="csv" name="csv_file" accept=".csv" required style="display:none" onchange="document.getElementById('fname').textContent='Selected: '+this.files[0].name">
+          <div id="fname" style="margin-top:8px;color:var(--teal);font-size:.82rem;font-weight:600;"></div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:.78rem;color:var(--text2);margin-bottom:6px;font-weight:600;">Required CSV columns:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            {% for col in ['amount','hour_of_day','sender_city','receiver_city','txn_count_last_1hr','txn_count_last_24hr','is_new_beneficiary','device_change_flag'] %}
+            <span style="background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:.75rem;color:var(--text2);">{{ col }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button class="submit-btn" type="submit">🔍 Analyse All Transactions</button>
+      </form>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="footer-inner"><span>🛡️ UPIShield</span><span>East West Institute of Technology · CSE Final Year Project 2025-26</span></div></footer>
+</body></html>

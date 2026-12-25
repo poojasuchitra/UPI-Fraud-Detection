@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UPIShield — Fraud Detection System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span style="font-size:1.8rem">🛡️</span>
+      <div>
+        <span class="brand-name">UPI<span class="brand-highlight">Shield</span></span>
+        <span class="brand-tagline">Fraud Detection System</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a href="/" class="nav-badge" style="background:rgba(212,160,23,.15);color:var(--gold);">🔍 Single Check</a>
+      <a href="/bulk" class="nav-badge">📂 Bulk Upload</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">🏦 Real-Time Protection</div>
+      <h1 class="hero-title">Detect UPI Fraud<br><span class="hero-highlight">Before It Happens</span></h1>
+      <p class="hero-desc">Our AI-powered system analyses transactions across 8 key parameters and gives an instant fraud risk score — just like your bank does.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">2,84,807</span><span class="stat-label">Real Transactions Trained</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">99%+</span><span class="stat-label">Detection Accuracy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Risk Levels</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="risk-preview">
+        <div class="rp-title">Risk Classification</div>
+        <div class="rp-item safe-item"><span class="rp-dot safe-dot"></span><div><div class="rp-name">SAFE</div><div class="rp-desc">Score below 30% — Auto approved</div></div><span class="rp-score">0–30%</span></div>
+        <div class="rp-item sus-item"><span class="rp-dot sus-dot"></span><div><div class="rp-name">SUSPICIOUS</div><div class="rp-desc">Score 30–70% — Flagged</div></div><span class="rp-score">30–70%</span></div>
+        <div class="rp-item risk-item"><span class="rp-dot risk-dot"></span><div><div class="rp-name">FRAUD</div><div class="rp-desc">Score above 70% — OTP required</div></div><span class="rp-score">70–100%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="form-container">
+    <div class="form-header"><h2>🔍 Analyse Single Transaction</h2><p>Enter transaction details below to get an instant fraud risk score</p></div>
+    <form class="txn-form" action="{{ url_for('predict') }}" method="post">
+
+      <div class="form-group-title">💰 Transaction Details</div>
+      <div class="form-row">
+        <div class="field"><label>Amount (₹)</label><input type="number" step="0.01" min="1" name="amount" required value="1500"></div>
+        <div class="field"><label>Transaction Time</label><input type="time" name="time_val" required value="14:00"></div>
+        <div class="field"><label>Transaction Type</label>
+          <select name="txn_type"><option>Peer Transfer</option><option>Merchant Payment</option><option>Bill Payment</option><option>Recharge</option></select>
+        </div>
+      </div>
+
+      <div class="form-group-title">📍 Location Details</div>
+      <div class="form-row">
+        <div class="field"><label>State</label>
+          <select name="state"><option>Karnataka</option><option>Maharashtra</option><option>Delhi</option><option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option><option>West Bengal</option></select>
+        </div>
+        <div class="field"><label>Sender City</label>
+          <select name="sender_city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Chennai</option><option>Hyderabad</option><option>Pune</option><option>Kolkata</option><option>Ahmedabad</option></select>
+        </div>
+        <div class="field"><label>Receiver City</label>
+          <select name="receiver_city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Chennai</option><option>Hyderabad</option><option>Pune</option><option>Kolkata</option><option>Ahmedabad</option></select>
+        </div>
+      </div>
+
+      <div class="form-group-title">🏦 Payment Details</div>
+      <div class="form-row">
+        <div class="field"><label>Payment Gateway</label>
+          <select name="payment_gateway"><option>UPI</option><option>Google Pay</option><option>PhonePe</option><option>Paytm</option><option>BHIM</option><option>Amazon Pay</option></select>
+        </div>
+        <div class="field"><label>Transactions Last 1hr</label><input type="number" min="0" name="txn_count_last_1hr" required value="1"></div>
+        <div class="field"><label>Transactions Last 24hr</label><input type="number" min="0" name="txn_count_last_24hr" required value="3"></div>
+      </div>
+
+      <div class="form-group-title">🔐 Security Flags</div>
+      <div class="form-row flags-row">
+        <label class="toggle-label"><input type="checkbox" name="is_new_beneficiary" value="1"><span class="toggle-box"></span><span>New Beneficiary <small>(never paid before)</small></span></label>
+        <label class="toggle-label"><input type="checkbox" name="device_change_flag" value="1"><span class="toggle-box"></span><span>New Device <small>(different from usual)</small></span></label>
+      </div>
+      <button class="submit-btn" type="submit">🔍 Analyse Transaction Risk</button>
+    </form>
+  </div>
+</section>
+
+<div style="background:var(--navy);padding:20px 24px;">
+  <div style="max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div><div style="color:#fff;font-weight:700;">📂 Need to check multiple transactions?</div><div style="color:#94A3B8;font-size:.82rem;">Upload a CSV file to analyse hundreds of transactions and download results</div></div>
+    <a href="/bulk" class="submit-btn" style="width:auto;padding:12px 20px;text-decoration:none;">Go to Bulk Upload →</a>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="footer-inner">
+    <span>🛡️ UPIShield — UPI Fraud Detection System</span>
+    <span></span>
+    <span></span>
+  </div>
+</footer>
+</body>
+</html>

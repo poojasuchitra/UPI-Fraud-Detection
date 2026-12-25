@@ -1,0 +1,6 @@
+amount,hour_of_day,sender_city,receiver_city,txn_count_last_1hr,txn_count_last_24hr,is_new_beneficiary,device_change_flag,risk_score_%,prediction,decision
+500.0,14,Bengaluru,Bengaluru,0,2,0,0,0.0,0,SAFE
+95000.0,3,Bengaluru,Delhi,8,20,1,1,100.0,1,FRAUD
+12000.0,22,Mumbai,Chennai,3,9,1,0,73.0,1,FRAUD
+850.0,11,Hyderabad,Hyderabad,0,3,0,0,0.0,0,SAFE
+75000.0,2,Delhi,Mumbai,6,18,1,1,100.0,1,FRAUD

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>OTP Verification — UPIShield</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand"><span style="font-size:1.8rem">🛡️</span><div><span class="brand-name">UPI<span class="brand-highlight">Shield</span></span><span class="brand-tagline">Fraud Detection System</span></div></div>
+    <div class="nav-badge">🔒 Verification Required</div>
+  </div>
+</nav>
+<section class="otp-section">
+  <div class="otp-container">
+    <div class="otp-icon">🔐</div>
+    <div class="result-badge risk-badge">FRAUD DETECTED — {{ risk_score }}% Risk Score — Prediction: 1</div>
+    <h1>Transaction Verification Required</h1>
+    <p>Our system detected suspicious activity. A one-time password has been sent to your registered mobile number.</p>
+    <div class="demo-otp-box">
+      <span>📱 Demo OTP:</span>
+      <strong>{{ demo_otp }}</strong>
+      <small>(In real system this is sent via SMS)</small>
+    </div>
+    <form action="{{ url_for('verify_otp') }}" method="post" class="otp-form">
+      <label>Enter 6-digit OTP</label>
+      <input type="text" name="otp" maxlength="6" pattern="\d{6}" placeholder="• • • • • •" required>
+      <button class="submit-btn" type="submit">✅ Verify & Continue</button>
+    </form>
+    <a href="/" class="back-link">← Cancel transaction</a>
+  </div>
+</section>
+<footer class="foot"><div class="footer-inner"><span>🛡️ UPIShield</span><span></span></div></footer>
+</body></html>
